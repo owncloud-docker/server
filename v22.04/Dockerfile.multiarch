@@ -1,4 +1,4 @@
-FROM owncloud/base:22.04@sha256:a7c99facdcfe760bc4a128d147052cc492ee107be7c57793c0103ab9465f3cff
+FROM owncloud/base:22.04@sha256:f40131f21460bde7cd84b9820a53c18e6b1c9d9cb0eb0139b557ecfea0ab0f95
 
 ARG TARBALL_URL
 
