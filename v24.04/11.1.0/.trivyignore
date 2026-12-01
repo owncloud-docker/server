@@ -19,21 +19,21 @@ CVE-2024-4367
 # admin runs the files migration (`occ migrate:to-ocis:migrate:files`, the only
 # step where rclone connects). With --insecure (-k) certificates are not
 # verified at all, so the denylist would not help there either. Accepted for
-# 11.1.0 in owncloud/server-release's spec check and in migrate_to_ocis's own
-# scan (owncloud/migrate_to_ocis#80), both until 2026-11-30. Do not carry this
+# 11.1.0 in owncloud/server-release's spec check until 2026-12-31 (migrate_to_ocis
+# master no longer needs its own, owncloud/migrate_to_ocis#82). Do not carry this
 # into the next 11.x file once its bundle ships a migrate_to_ocis whose rclone
-# is built with go >= 1.26.10. The exp: date makes this image's scan fail on the
-# same day the other two acceptances lapse.
-CVE-2026-111943 exp:2026-11-30
+# is built with go1.26.10+ / 1.27.3+. The exp: date makes this image's scan fail on the
+# same day the server-release acceptance lapses.
+CVE-2026-111943 exp:2026-12-31
 
 # not fixed in this bundle: golang.org/x/net v0.60.0, reported from the same
 # apps/migrate_to_ocis/bin/rclone_linux_amd64. Fixed in x/net 0.62.0, which
 # upstream rclone v1.76.0 ships, but no migrate_to_ocis release bundles it yet.
 # Expires on the same date as CVE-2026-111943 above.
-CVE-2026-78661 exp:2026-11-30
+CVE-2026-78661 exp:2026-12-31
 
 # not fixed in this bundle: Go standard library go1.26.9, reported from the same
 # binary. Fixed in go1.26.11 / 1.27.4, which no rclone release is built with yet
 # (v1.76.0 is built with go1.27.3). Expires on the same date as CVE-2026-111943
 # above.
-CVE-2026-97054 exp:2026-11-30
+CVE-2026-97054 exp:2026-12-31
