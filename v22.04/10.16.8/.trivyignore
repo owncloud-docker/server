@@ -16,3 +16,8 @@ GHSA-27qh-8cxx-2cr5
 # signed in the G2 envelope, which 10.16's integrity check rejects outright, so the
 # bundle holds the older pins.
 CVE-2026-69246
+
+# symfony/serializer vendored by files_classifier and metrics. Do not carry this
+# into the next 10.16.x file once its bundle ships both apps with symfony/serializer
+# 5.4.56+ / 7.4.23+. Same expiry as the owncloud/server-release#92 entries.
+CVE-2026-118515 exp:2027-03-01
