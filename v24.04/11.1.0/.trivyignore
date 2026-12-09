@@ -42,3 +42,8 @@ CVE-2026-97054 exp:2026-12-31
 # into the next 11.x file once its bundle ships both apps with symfony/serializer
 # 5.4.56+ / 7.4.23+. Same expiry as the owncloud/server-release#91 entries.
 CVE-2026-118515 exp:2027-03-01
+
+# symfony/serializer vendored by files_classifier and metrics, second entry. Do not
+# carry this into the next 11.x file once its bundle ships both apps with
+# symfony/serializer 5.4.57+ / 7.4.24+. Same expiry as the owncloud/server-release entries.
+CVE-2026-133761 exp:2027-03-01
