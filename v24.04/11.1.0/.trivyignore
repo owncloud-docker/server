@@ -19,24 +19,38 @@ CVE-2024-4367
 # admin runs the files migration (`occ migrate:to-ocis:migrate:files`, the only
 # step where rclone connects). With --insecure (-k) certificates are not
 # verified at all, so the denylist would not help there either. Accepted for
-# 11.1.0 in owncloud/server-release's spec check until 2026-12-31 (migrate_to_ocis
+# 11.1.0 in owncloud/server-release's spec check until 2027-01-31 (migrate_to_ocis
 # master no longer needs its own, owncloud/migrate_to_ocis#82). Do not carry this
 # into the next 11.x file once its bundle ships a migrate_to_ocis whose rclone
 # is built with go1.26.10+ / 1.27.3+. The exp: date makes this image's scan fail on the
 # same day the server-release acceptance lapses.
-CVE-2026-111943 exp:2026-12-31
+CVE-2026-111943 exp:2027-01-31
 
 # not fixed in this bundle: golang.org/x/net v0.60.0, reported from the same
 # apps/migrate_to_ocis/bin/rclone_linux_amd64. Fixed in x/net 0.62.0, which
 # upstream rclone v1.76.0 ships, but no migrate_to_ocis release bundles it yet.
 # Expires on the same date as CVE-2026-111943 above.
-CVE-2026-78661 exp:2026-12-31
+CVE-2026-78661 exp:2027-01-31
 
 # not fixed in this bundle: Go standard library go1.26.9, reported from the same
 # binary. Fixed in go1.26.11 / 1.27.4, which no rclone release is built with yet
 # (v1.76.0 is built with go1.27.3). Expires on the same date as CVE-2026-111943
 # above.
-CVE-2026-97054 exp:2026-12-31
+CVE-2026-97054 exp:2027-01-31
+
+# Go standard library and golang.org/x/net in the same rclone binary. Do not
+# carry these into the next 11.x file once its bundle ships a migrate_to_ocis
+# whose rclone is built with go1.26.12+ / 1.27.5+ and golang.org/x/net 0.64.0+.
+CVE-2026-97044 exp:2027-01-31
+CVE-2026-97047 exp:2027-01-31
+CVE-2026-97048 exp:2027-01-31
+CVE-2026-97049 exp:2027-01-31
+CVE-2026-97053 exp:2027-01-31
+
+# github.com/klauspost/compress in the same rclone binary. Do not carry this into
+# the next 11.x file once its bundle ships a migrate_to_ocis whose rclone has
+# klauspost/compress 1.20.2+.
+CVE-2026-116591 exp:2027-01-31
 
 # symfony/serializer vendored by files_classifier and metrics. Do not carry this
 # into the next 11.x file once its bundle ships both apps with symfony/serializer
