@@ -53,7 +53,12 @@ for _ in $(seq 30); do
 done
 [[ "${ready}" == true ]] || { echo "Redis did not start" >&2; exit 1; }
 
+# No crond: core's run.sh switches background jobs to webcron so none run during the
+# tests, but the image's per-minute `occ system:cron` would run them anyway. A tick in
+# the middle of a scenario expires file versions uploaded a second apart (the first
+# 10 s keep one per 2 s), and cliMain/fileVersions.feature:15 then counts too few.
 docker run -d --name "${srv}" --network "${net}" \
+  -e OWNCLOUD_CROND_ENABLED=false \
   -e OWNCLOUD_DOMAIN="${srv}:8080" -e OWNCLOUD_TRUSTED_DOMAINS="${srv},localhost" \
   -e OWNCLOUD_DB_TYPE=mysql -e OWNCLOUD_DB_HOST="${db}" -e OWNCLOUD_DB_NAME=owncloud \
   -e OWNCLOUD_DB_USERNAME=owncloud -e OWNCLOUD_DB_PASSWORD=owncloud \
