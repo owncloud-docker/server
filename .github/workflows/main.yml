@@ -49,6 +49,22 @@ jobs:
             base: v24.04
             php: "8.3"
 
+  # The check that branch protection requires on master, next to the PR title lint.
+  # It can't require the acceptance jobs themselves because their names follow the
+  # release versions and the slicing. always() makes this job run, and fail, when
+  # lint or acceptance failed or was skipped; a skipped required check would count
+  # as passed and let Renovate's automerge through.
+  ci-ok:
+    needs: [lint, acceptance]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "${RESULTS}"
+          jq -e 'all(. == "success")' <<< "${RESULTS}"
+
   build:
     # nothing is published unless the acceptance tests of both release lines pass
     needs: [lint, acceptance]
