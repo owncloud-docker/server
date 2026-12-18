@@ -38,21 +38,18 @@ CVE-2026-78661 exp:2026-12-31
 # above.
 CVE-2026-97054 exp:2026-12-31
 
-# not fixed in this bundle: Go standard library go1.26.9, reported from the same
-# binary. Fixed in go1.26.12 / 1.27.5; CVE-2026-97044 and CVE-2026-97047 are also
-# reported for golang.org/x/net v0.60.0, fixed in 0.64.0. No rclone release has
-# these yet (v1.76.1 ships x/net 0.62.0). Expires on the same date as
-# CVE-2026-111943 above.
+# Go standard library and golang.org/x/net in the same rclone binary. Do not
+# carry these into the next 11.x file once its bundle ships a migrate_to_ocis
+# whose rclone is built with go1.26.12+ / 1.27.5+ and golang.org/x/net 0.64.0+.
 CVE-2026-97044 exp:2026-12-31
 CVE-2026-97047 exp:2026-12-31
 CVE-2026-97048 exp:2026-12-31
 CVE-2026-97049 exp:2026-12-31
 CVE-2026-97053 exp:2026-12-31
 
-# not fixed in this bundle: github.com/klauspost/compress v1.19.2, reported from
-# the same binary. Fixed in 1.20.2, which upstream rclone v1.76.0 ships, but no
-# migrate_to_ocis release bundles it yet. Expires on the same date as
-# CVE-2026-111943 above.
+# github.com/klauspost/compress in the same rclone binary. Do not carry this into
+# the next 11.x file once its bundle ships a migrate_to_ocis whose rclone has
+# klauspost/compress 1.20.2+.
 CVE-2026-116591 exp:2026-12-31
 
 # symfony/serializer vendored by files_classifier and metrics. Do not carry this
